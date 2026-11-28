@@ -35,6 +35,21 @@ export const POSTS: Post[] = [
     ],
   },
   {
+    slug: 'designing-for-the-most-excluded', date: '2026', title: 'Designing for the Most Excluded',
+    hero: '/blog/metro-cards.jpeg',
+    paragraphs: [
+      'I’ve recently been reading Harold Booher’s Handbook of Human Systems Integration and it got me thinking about my time using public transportation here in Mexico City.',
+      'As I mentioned in a previous post, I’ve been in Mexico City for the past two weeks. There is also a lot that could be said and has been said about this city’s planning, its contradictions, its efficiency in such an overwhelming city. But what keeps coming back to me is the metro.',
+      'When it opened in 1969, 1/3 of the population was illiterate and less than 6% had completed primary school. Design understood this constraint, led by Lance Wyman, and found the perfect solution. They gave every station a single icon so riders could use the entire system through color and visual signs alone, no literacy required. Each icon pulled from local history, surrounding geography and cultural memory.',
+      'They did not design for the average user. They designed for the most excluded one.',
+      'Now contrast that with Robert Moses, the man who shaped modern New York City. Moses made it extraordinarily difficult for buses chartered by Black groups to obtain permits to enter state parks. He blocked a proposed Long Island Railroad extension to Jones Beach. He built a city optimized for the car owning class and called it progress. The assumptions baked into that infrastructure did not disappear. They compounded.',
+      'That is Booher’s core argument. Systems don’t fail because of bad technology. They fail because the humans inside them were never actually designed for. Most infrastructure is built around a fictional average user. Educated. Locally fluent. Car-owning. Digitally literate. That user is not neutral. That user is a choice. And when that choice goes unexamined, it does not produce neutral outcomes. It reproduces whoever had power when the system was built.',
+      'The CDMX metro outlasted the very problem it was designed to solve because icons turn out to work better for everyone, literate or not. That is what good human systems integration looks like. And it only happened because someone refused to treat exclusion as a given.',
+      'The best engineering does not optimize around existing inequities. It interrogates them.',
+      'For the next three weeks I’ll be in New York City as part of this traveling summer of mine. If you are in the city please text me. I know everyone is busy but I’m especially looking forward to the next few weeks.',
+    ],
+  },
+  {
     slug: 'my-favorite-movie-y-tu-mama-tambien', date: '2026', title: 'My Favorite Movie: Y Tu Mamá También',
     hero: '/blog/y-tu-mama-tambien.jpg',
     paragraphs: [
