@@ -56,8 +56,9 @@ export const PROGRAMS: ExperienceItem[] = PROGRAMS_RAW.map(p => ({
 }));
 
 export const PROJECTS: Project[] = [
-  { name: 'Hue — AI Language Coach', desc: 'AI-powered English fluency coach for ESL learners. Hue grades speaking through natural 1:1 conversations in a gamified format.', tags: ['React', 'TypeScript', 'Gemini 2.5'], link: 'https://hue-teal.vercel.app/' },
-  { name: 'Hue iOS', desc: 'Native iOS port of Hue, bringing AI fluency coaching to iPhone with a JavaScript backend.', tags: ['Swift', 'Xcode', 'Node'], link: 'https://hue-teal.vercel.app/' },
+  { name: 'Stora', desc: 'Ships iOS and Android apps to the App Store and Google Play from a GitHub repo, with agents that handle compliance checks, screenshots, store copy and submission.', tags: ['App Store', 'Google Play', 'AI agents'], link: 'https://www.stora.sh/' },
+  { name: 'EV Adoption Modeling, Station1', desc: 'Modeled battery electric vehicle adoption in the US and China with the GCAM transportation module across four climate policy scenarios. Calibrated 20 years of vehicle sales, fuel cost and emissions data to check 2050 projections against IEA benchmarks.', tags: ['GCAM', 'Python', 'R'], link: 'https://www.station1.org/projects' },
+  { name: 'Hue: AI Language Coach', desc: 'AI-powered English fluency coach for ESL learners. Hue grades speaking through natural 1:1 conversations in a gamified format, on the web and in a native iOS app.', tags: ['React', 'TypeScript', 'Swift', 'Gemini 2.5'], link: 'https://hue-teal.vercel.app/' },
   { name: 'QuikChek', desc: 'Mobile-first news + fact-checking app for Gen Z. Verifies TikTok links in real time using audio transcription and multi-source NLP.', tags: ['React Native', 'NLP', 'Audio'], link: 'https://quik-chek.vercel.app' },
   { name: 'SkillBridge', desc: 'A CLI that critiques your résumé and generates a new one from scratch. Parses PDF/DOCX, drafts impact bullets with GPT, outputs LaTeX.', tags: ['Python', 'GPT-3.5', 'LaTeX'], link: 'https://github.com/AlonzoJI/SkillBridge' },
   { name: 'NetPay', desc: 'Rails app for splitting trip expenses. Creates trips, tracks participants and expenses, and computes a minimal settlement graph.', tags: ['Rails', 'PostgreSQL'], link: 'https://github.com/cse3901-osu-2026sp-910/hexcode_final_project' },
