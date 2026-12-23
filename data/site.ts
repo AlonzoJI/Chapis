@@ -35,7 +35,7 @@ export const RESEARCH: ExperienceItem[] = [
 ];
 
 export const TEACHING: ExperienceItem[] = [
-  { name: 'Teach For America', year: '2026–Present', role: 'Math Tutor (6th Grade Math)', location: 'Harlingen, TX' },
+  { logo: '/logos/teach_for_america_logo.jpeg', name: 'Teach For America', year: '2026–Present', role: 'Math Tutor (6th Grade Math)', location: 'Harlingen, TX' },
   { logo: '/logos/ohio_state_logo.jpeg', name: 'The Ohio State University', year: '2025–Present', role: 'Head Teaching Assistant (CSE 5242)', location: 'Columbus, OH' },
   { logo: '/logos/ohio_state_logo.jpeg', name: 'The Ohio State University', year: '2024–2025', role: 'Undergraduate Teaching Assistant (CSE 2321)', location: 'Columbus, OH' },
   { logo: '/logos/princeton_high_school_logo.jpeg', name: 'Princeton High School', year: '2022–2023', role: 'Math Tutor (ESL)', location: 'Cincinnati, OH' },
