@@ -2,6 +2,7 @@ import Link from 'next/link';
 import ExperienceTabs from './components/ExperienceTabs';
 import IdleController from './components/IdleController';
 import IdleLink from './components/IdleLink';
+import ProjectList from './components/ProjectList';
 import VisitorMap from './components/VisitorMap';
 import styles from './site.module.css';
 import { POSTS } from '@/data/posts';
@@ -9,6 +10,7 @@ import {
   CLOSING_LINE,
   CONTACT,
   CONTACT_INTRO,
+  FEATURED_PROJECT_COUNT,
   INVOLVEMENT,
   PROFILE,
   PROGRAMS,
@@ -58,20 +60,7 @@ export default function Home() {
         </Section>
 
         <Section id="projects" title="Projects">
-          <ul className={styles.projList}>
-            {PROJECTS.map(project => (
-              <li key={project.name}>
-                <a className={styles.projRow} href={project.link} target="_blank" rel="noopener noreferrer">
-                  <span className={styles.projHead}>
-                    <span className={styles.projName}>{project.name}</span>
-                    <span className={styles.projArrow} aria-hidden>↗</span>
-                  </span>
-                  <span className={styles.projDesc}>{project.desc}</span>
-                  <span className={styles.projTags}>{project.tags.join(', ')}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <ProjectList projects={PROJECTS} featured={FEATURED_PROJECT_COUNT} />
         </Section>
 
         <Section id="writing" title="Writing">
