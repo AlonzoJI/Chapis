@@ -1,8 +1,9 @@
 // Content for the main site, in display order. Logos live in /public/logos.
 // Entries are the original site copy, moved here from app/page.tsx.
 
-export type ExperienceItem = { logo: string; name: string; year: string; role: string };
-type ProgramItem = { logo: string; name: string; program: string; year: string };
+/** monogram: letter shown when there is no logo; defaults to the first letter of name. */
+export type ExperienceItem = { logo?: string; monogram?: string; name: string; year: string; role: string; location: string };
+type ProgramItem = { logo?: string; name: string; program: string; year: string; location: string };
 export type Project = { name: string; desc: string; tags: string[]; link: string };
 export type ContactLink = { label: string; value: string; action: string; href: string };
 
@@ -19,41 +20,47 @@ export const PROFILE = {
 };
 
 export const WORK: ExperienceItem[] = [
-  { logo: '/logos/stealth_ai_startup_logo.jpeg', name: 'Stealth AI Startup, backed by Notable Capital', year: '2025–Present', role: 'Building Applied AI & Product' },
-  { logo: '/logos/autodesk_logo.jpeg', name: 'Autodesk', year: '2026', role: 'Associate Product Manager Intern' },
-  { logo: '/logos/capital_one_logo.jpeg', name: 'Capital One', year: '2025', role: 'Associate Product Manager Intern' },
-  { logo: '/logos/capital_one_logo.jpeg', name: 'Capital One', year: '2024', role: 'Software Engineer Intern' },
-  { logo: '/logos/procter_and_gamble_logo.jpeg', name: 'Procter & Gamble', year: '2023', role: 'Software Engineer Intern' },
-  { logo: '/logos/procter_and_gamble_logo.jpeg', name: 'Procter & Gamble', year: '2022', role: 'Software Engineer Intern' },
+  { logo: '/logos/stealth_ai_startup_logo.jpeg', name: 'Stealth AI Startup', year: '2025–Present', role: 'Building Applied AI & Product', location: 'San Francisco, CA' },
+  { logo: '/logos/autodesk_logo.jpeg', name: 'Autodesk', year: '2026', role: 'Associate Product Manager Intern', location: 'San Francisco, CA' },
+  { logo: '/logos/capital_one_logo.jpeg', name: 'Capital One', year: '2025', role: 'Associate Product Manager Intern', location: 'McLean, VA' },
+  { logo: '/logos/capital_one_logo.jpeg', name: 'Capital One', year: '2024', role: 'Software Engineer Intern', location: 'McLean, VA' },
+  { logo: '/logos/procter_and_gamble_logo.jpeg', name: 'Procter & Gamble', year: '2023', role: 'Software Engineer Intern', location: 'Cincinnati, OH' },
+  { logo: '/logos/procter_and_gamble_logo.jpeg', name: 'Procter & Gamble', year: '2022', role: 'Software Engineer Intern', location: 'Cincinnati, OH' },
 ];
 
 export const INVOLVEMENT: ExperienceItem[] = [
-  { logo: '/logos/mlt_logo.jpeg', name: 'Management Leadership for Tomorrow', year: '2024–Present', role: '2027 Career Prep Fellow' },
-  { logo: '/logos/seousa_logo.jpeg', name: 'Sponsors for Educational Opportunity', year: '2025', role: 'Tech Developer' },
-  { logo: '/logos/colorstack_logo.jpeg', name: 'ColorStack', year: '2023–Present', role: 'Member' },
-  { logo: '/logos/bill__melinda_gates_foundation_logo.jpeg', name: 'Gates Foundation', year: '2023–Present', role: 'Gates Scholar' },
-  { logo: '/logos/horatio_alger_association_logo.jpeg', name: 'Horatio Alger Association', year: '2022–Present', role: 'State Scholar' },
+  { name: 'Collide Capital', year: '2026–Present', role: 'Campus Scout', location: 'New York, NY' },
+  { name: 'Notable Capital', year: '2026', role: 'NextGen AI Fellowship', location: 'Menlo Park, CA' },
+  { name: '8VC', year: '2026', role: '8VC Fellow', location: 'Austin, TX' },
+  { logo: '/logos/mlt_logo.jpeg', name: 'Management Leadership for Tomorrow', year: '2024–Present', role: '2027 Career Prep Fellow', location: 'Bethesda, MD' },
+  { logo: '/logos/seousa_logo.jpeg', name: 'Sponsors for Educational Opportunity', year: '2025', role: 'Tech Developer', location: 'New York, NY' },
+  { logo: '/logos/colorstack_logo.jpeg', name: 'ColorStack', year: '2023–Present', role: 'Member', location: 'New York, NY' },
+  { logo: '/logos/bill__melinda_gates_foundation_logo.jpeg', name: 'Gates Foundation', year: '2023–Present', role: 'Gates Scholar', location: 'Washington, DC' },
+  { logo: '/logos/horatio_alger_association_logo.jpeg', name: 'Horatio Alger Association', year: '2022–Present', role: 'State Scholar', location: 'Washington, DC' },
 ];
 
 const PROGRAMS_RAW: ProgramItem[] = [
-  { logo: '/logos/bloomberg_logo.jpeg', name: 'Bloomberg', program: 'Decoded: Data at Bloomberg', year: '2025' },
-  { logo: '/logos/deloitte_logo.jpeg', name: 'Deloitte', program: 'Leadership Allyship & Mentorship Program', year: '2025' },
-  { logo: '/logos/uber_logo.jpeg', name: 'Uber', program: 'Career Prep Fellowship', year: '2024' },
-  { logo: '/logos/procter_and_gamble_logo.jpeg', name: 'Procter & Gamble', program: 'Standout Emerging Leaders Camp', year: '2024' },
-  { logo: '/logos/nvidia_logo.jpeg', name: 'NVIDIA', program: 'Summer Bridge Program', year: '2024' },
-  { logo: '/logos/rsm_logo.jpeg', name: 'RSM US LLP', program: 'RSM Excellence Academy', year: '2024' },
-  { logo: '/logos/accenture_logo.jpeg', name: 'Accenture', program: 'Elevate to Innovate Externship', year: '2024' },
-  { logo: '/logos/capital_one_logo.jpeg', name: 'Capital One', program: 'First-Gen Focus', year: '2024' },
-  { logo: '/logos/hrt_logo.jpeg', name: 'Hudson River Trading', program: 'Inside HRT', year: '2024' },
-  { logo: '/logos/google_logo.jpeg', name: 'Google', program: 'Latinx Student Leadership Summit', year: '2024' },
+  { name: 'JPMorganChase', program: 'Code for Good Hackathon', year: '2025', location: 'Columbus, OH' },
+  { logo: '/logos/bloomberg_logo.jpeg', name: 'Bloomberg', program: 'Decoded: Data at Bloomberg', year: '2025', location: 'Princeton, NJ' },
+  { logo: '/logos/deloitte_logo.jpeg', name: 'Deloitte', program: 'Leadership Allyship & Mentorship Program', year: '2025', location: 'Dallas, TX' },
+  { logo: '/logos/uber_logo.jpeg', name: 'Uber', program: 'Career Prep Fellowship', year: '2024', location: 'San Francisco, CA' },
+  { logo: '/logos/procter_and_gamble_logo.jpeg', name: 'Procter & Gamble', program: 'Standout Emerging Leaders Camp', year: '2024', location: 'Cincinnati, OH' },
+  { logo: '/logos/nvidia_logo.jpeg', name: 'NVIDIA', program: 'Summer Bridge Program', year: '2024', location: 'Santa Clara, CA' },
+  { logo: '/logos/rsm_logo.jpeg', name: 'RSM US LLP', program: 'RSM Excellence Academy', year: '2024', location: 'Chicago, IL' },
+  { logo: '/logos/accenture_logo.jpeg', name: 'Accenture', program: 'Elevate to Innovate Externship', year: '2024', location: 'Chicago, IL' },
+  { logo: '/logos/capital_one_logo.jpeg', name: 'Capital One', program: 'First-Gen Focus', year: '2024', location: 'McLean, VA' },
+  { logo: '/logos/hrt_logo.jpeg', name: 'Hudson River Trading', program: 'Inside HRT', year: '2024', location: 'New York, NY' },
+  { logo: '/logos/google_logo.jpeg', name: 'Google', program: 'Latinx Student Leadership Summit', year: '2024', location: 'Chicago, IL' },
 ];
 
 /** Programs shown with the program as the title and the company underneath. */
 export const PROGRAMS: ExperienceItem[] = PROGRAMS_RAW.map(p => ({
   logo: p.logo,
+  monogram: p.name.charAt(0),
   name: p.program,
   year: p.year,
   role: p.name,
+  location: p.location,
 }));
 
 export const PROJECTS: Project[] = [

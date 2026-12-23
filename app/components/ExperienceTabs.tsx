@@ -13,14 +13,19 @@ function ExperienceList({ items }: { items: ExperienceItem[] }) {
       {items.map(item => (
         <li key={`${item.name}-${item.role}-${item.year}`} className={styles.expRow}>
           <span className={styles.expLogo}>
-            <Image src={item.logo} alt="" width={36} height={36} />
+            {item.logo
+              ? <Image src={item.logo} alt="" width={36} height={36} />
+              : <span className={styles.expInitial} aria-hidden>{item.monogram ?? item.name.charAt(0)}</span>}
           </span>
           <div className={styles.expBody}>
             <div className={styles.expHead}>
               <span className={styles.expName}>{item.name}</span>
               <span className={styles.expYear}>{item.year}</span>
             </div>
-            <span className={styles.expRole}>{item.role}</span>
+            <div className={styles.expFoot}>
+              <span className={styles.expRole}>{item.role}</span>
+              <span className={styles.expLocation}>{item.location}</span>
+            </div>
           </div>
         </li>
       ))}
