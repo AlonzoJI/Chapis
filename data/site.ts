@@ -19,7 +19,7 @@ export const PROFILE = {
 };
 
 export const WORK: ExperienceItem[] = [
-  { logo: '/logos/autodesk_logo.jpeg', name: 'Autodesk', year: '2026', role: 'Product Manager Intern' },
+  { logo: '/logos/autodesk_logo.jpeg', name: 'Autodesk', year: '2026', role: 'Associate Product Manager Intern' },
   { logo: '/logos/capital_one_logo.jpeg', name: 'Capital One', year: '2025', role: 'Product Manager Intern' },
   { logo: '/logos/capital_one_logo.jpeg', name: 'Capital One', year: '2024', role: 'Software Engineer Intern' },
   { logo: '/logos/procter_and_gamble_logo.jpeg', name: 'Procter & Gamble', year: '2023', role: 'Software Engineer Intern' },
