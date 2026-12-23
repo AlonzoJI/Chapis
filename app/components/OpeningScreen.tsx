@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { OPENER } from '@/data/collection';
 import {
   getOpeningSeen,
@@ -12,11 +12,17 @@ import {
 } from '@/app/lib/openingSeen';
 import { paintingAlt, paintingImageStyle } from '@/app/lib/framing';
 import { holdInert } from '@/app/lib/inertBackground';
-import { playClip, setMuted } from '@/app/lib/music';
+import { cueClip, nudgePlayback, playClip, stopMusic } from '@/app/lib/music';
+import {
+  getMusicChoice,
+  getMusicChoiceOnServer,
+  setMusicChoice,
+  subscribeMusicChoice,
+} from '@/app/lib/musicChoice';
 import styles from './OpeningScreen.module.css';
 
 const FADE_MS = 1200;
-const QUESTION = 'want some music while you look around?';
+const QUESTION = 'music for the intro and idle mode?';
 /** Pause before the first letter, so the painting lands first. */
 const TYPE_DELAY_MS = 700;
 const TYPE_STEP_MS = 38;
@@ -50,9 +56,19 @@ function useTypewriter(text: string, active: boolean) {
 
 export default function OpeningScreen({ onIdle }: { onIdle: () => void }) {
   const seen = useSyncExternalStore(subscribeOpeningSeen, getOpeningSeen, getOpeningSeenOnServer);
+  const choice = useSyncExternalStore(subscribeMusicChoice, getMusicChoice, getMusicChoiceOnServer);
+  const asking = choice === 'unanswered';
   const [leaving, setLeaving] = useState(false);
-  const [typed, setTyped] = useTypewriter(QUESTION, !seen);
+  const [typed, setTyped] = useTypewriter(QUESTION, !seen && asking);
   const doneTyping = typed >= QUESTION.length;
+  const enterRef = useRef<HTMLButtonElement>(null);
+  const wasAsking = useRef(asking);
+
+  // The answer buttons go away once clicked; hand keyboard focus to enter.
+  useEffect(() => {
+    if (wasAsking.current && !asking) enterRef.current?.focus({ preventScroll: true });
+    wasAsking.current = asking;
+  }, [asking]);
 
   // Keep the page underneath from scrolling or taking keyboard focus while
   // the opening screen is up.
@@ -68,13 +84,23 @@ export default function OpeningScreen({ onIdle }: { onIdle: () => void }) {
     };
   }, [seen]);
 
+  // Reloaded after saying yes: show the player ready to go, but let the
+  // visitor press play, since there is no click to start it with.
+  useEffect(() => {
+    if (!seen && getMusicChoice() === 'yes') cueClip(OPENER.song, 'opening');
+  }, [seen]);
+
   if (seen) return null;
 
   // Runs inside the click, so the browser lets the song start.
-  const enter = (withMusic: boolean) => {
+  const answer = (withMusic: boolean) => {
+    setMusicChoice(withMusic ? 'yes' : 'no');
+    if (withMusic) playClip(OPENER.song, 'opening');
+  };
+
+  const enter = () => {
     if (leaving) return;
-    if (withMusic) playClip(OPENER.song, 'docked');
-    else setMuted(true);
+    stopMusic();
     document.documentElement.classList.add(OPENING_LEAVING_CLASS);
     setLeaving(true);
     window.setTimeout(markOpeningSeen, prefersReducedMotion() ? 0 : FADE_MS);
@@ -87,8 +113,12 @@ export default function OpeningScreen({ onIdle }: { onIdle: () => void }) {
     <div
       className={`${styles.screen} ${leaving ? styles.isLeaving : ''}`}
       data-behind="gallery"
-      // A click anywhere while the question is typing finishes it.
-      onPointerDown={() => { if (!doneTyping) setTyped(QUESTION.length); }}
+      onPointerDown={e => {
+        // While typing, a click anywhere finishes the question. After a yes,
+        // a click anywhere but the buttons retries music the browser blocked.
+        if (asking && !doneTyping) setTyped(QUESTION.length);
+        else if (choice === 'yes' && !(e.target instanceof Element && e.target.closest('button'))) nudgePlayback();
+      }}
     >
       <Image
         src={p.image}
@@ -99,13 +129,10 @@ export default function OpeningScreen({ onIdle }: { onIdle: () => void }) {
         preload
         style={paintingImageStyle(p)}
       />
-      <div className={styles.scrim} aria-hidden />
+      <div className={`${styles.scrim} ${asking ? '' : styles.scrimLight}`} aria-hidden />
       <p className={styles.name}>jared alonzo</p>
-      <button type="button" className={styles.idle} onClick={onIdle} aria-label="idle: open the painting gallery">
-        idle
-      </button>
 
-      <div className={styles.prompt} role="group" aria-labelledby="opening-question">
+      <div className={`${styles.prompt} ${asking ? '' : styles.gone}`} role="group" aria-labelledby="opening-question" inert={!asking}>
         <p className={styles.question}>
           <span id="opening-question" className={styles.srOnly}>{QUESTION}</span>
           <span aria-hidden>
@@ -115,17 +142,26 @@ export default function OpeningScreen({ onIdle }: { onIdle: () => void }) {
         </p>
         <div className={`${styles.reveal} ${doneTyping ? styles.revealShown : ''}`} inert={!doneTyping}>
           <div className={styles.choices}>
-            <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => enter(true)}>
-              yes, with music
+            <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => answer(true)}>
+              yes, play music
             </button>
-            <button type="button" className={styles.button} onClick={() => enter(false)}>
-              no, just enter
+            <button type="button" className={styles.button} onClick={() => answer(false)}>
+              no, keep it quiet
             </button>
           </div>
           <p className={styles.song}>
             <span aria-hidden>♪ </span>{song.title}, {song.artist}
           </p>
         </div>
+      </div>
+
+      <div className={`${styles.controls} ${asking ? '' : styles.controlsShown}`} inert={asking}>
+        <button ref={enterRef} type="button" className={`${styles.button} ${styles.primary}`} onClick={enter} aria-label="enter the site">
+          enter
+        </button>
+        <button type="button" className={styles.button} onClick={onIdle} aria-label="idle: open the painting gallery">
+          idle
+        </button>
       </div>
     </div>
   );

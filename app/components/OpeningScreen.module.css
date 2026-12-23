@@ -29,6 +29,11 @@
   background:
     linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 120px),
     linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.25) 45%, transparent 70%);
+  transition: opacity 1s ease;
+}
+/* After the answer only the buttons and the player sit on the painting. */
+.scrimLight {
+  opacity: 0.55;
 }
 
 .name {
@@ -41,30 +46,6 @@
   text-shadow: 0 1px 8px rgb(0 0 0 / 0.45);
 }
 
-.idle {
-  position: absolute;
-  top: 16px;
-  right: 20px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: rgb(244 241 234 / 0.75);
-  background: none;
-  border: 0;
-  padding: 4px 6px;
-  cursor: pointer;
-  text-shadow: 0 1px 8px rgb(0 0 0 / 0.45);
-  transition: color 0.2s;
-}
-.idle:hover,
-.idle:focus-visible {
-  color: #f4f1ea;
-}
-.idle:focus-visible {
-  outline: 1px solid #f4f1ea;
-  outline-offset: 2px;
-}
-
 /* ── The question ── */
 .prompt {
   position: absolute;
@@ -72,6 +53,12 @@
   right: 48px;
   bottom: 56px;
   max-width: 900px;
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+.gone {
+  opacity: 0;
+  filter: blur(8px);
+  pointer-events: none;
 }
 
 .question {
@@ -176,9 +163,33 @@
   text-shadow: 0 1px 8px rgb(0 0 0 / 0.5);
 }
 
+/* enter and idle, bottom right, across from the player. */
+.controls {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  gap: 8px;
+}
+.controls > * {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(6px);
+  transition: opacity 0.7s ease 0.35s, filter 0.7s ease 0.35s, transform 0.7s ease 0.35s;
+}
+.controlsShown > * {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+.controlsShown > :nth-child(2) {
+  transition-delay: 0.5s;
+}
+
 @media (max-width: 560px) {
   .name { left: 16px; top: 16px; }
-  .idle { top: 12px; right: 10px; }
+  .controls { left: 16px; right: 16px; bottom: 16px; }
+  .controls .button { flex: 1; }
   .prompt { left: 20px; right: 20px; bottom: 32px; }
   .choices { flex-direction: column; }
   .button { width: 100%; padding: 13px 18px; }
@@ -187,6 +198,9 @@
 @media (prefers-reduced-motion: reduce) {
   .screen,
   .button,
-  .reveal > * { transition: none; }
+  .scrim,
+  .prompt,
+  .reveal > *,
+  .controls > * { transition: none; }
   .caretIdle { animation: none; }
 }
