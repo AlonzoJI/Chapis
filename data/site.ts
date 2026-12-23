@@ -28,6 +28,19 @@ export const WORK: ExperienceItem[] = [
   { logo: '/logos/procter_and_gamble_logo.jpeg', name: 'Procter & Gamble', year: '2022', role: 'Software Engineer Intern', location: 'Cincinnati, OH' },
 ];
 
+export const RESEARCH: ExperienceItem[] = [
+  { logo: '/logos/brown_university_logo.jpeg', name: 'Brown University', year: '2025–Present', role: 'Undergraduate Research Assistant', location: 'Providence, RI' },
+  { logo: '/logos/ohio_state_logo.jpeg', name: 'The Ohio State University', year: '2023–2025', role: 'Undergraduate Research Assistant', location: 'Columbus, OH' },
+  { logo: '/logos/university_of_cincinnati_logo.jpeg', name: 'University of Cincinnati', year: '2022–2023', role: 'High School Research Assistant', location: 'Cincinnati, OH' },
+];
+
+export const TEACHING: ExperienceItem[] = [
+  { name: 'Teach For America', year: '2026–Present', role: 'Math Tutor (6th Grade Math)', location: 'Harlingen, TX' },
+  { logo: '/logos/ohio_state_logo.jpeg', name: 'The Ohio State University', year: '2025–Present', role: 'Head Teaching Assistant (CSE 5242)', location: 'Columbus, OH' },
+  { logo: '/logos/ohio_state_logo.jpeg', name: 'The Ohio State University', year: '2024–2025', role: 'Undergraduate Teaching Assistant (CSE 2321)', location: 'Columbus, OH' },
+  { logo: '/logos/princeton_high_school_logo.jpeg', name: 'Princeton High School', year: '2022–2023', role: 'Math Tutor (ESL)', location: 'Cincinnati, OH' },
+];
+
 export const INVOLVEMENT: ExperienceItem[] = [
   { logo: '/logos/collide_capital_logo.jpeg', name: 'Collide Capital', year: '2026–Present', role: 'Campus Scout', location: 'New York, NY' },
   { logo: '/logos/notable_capital_logo.jpeg', name: 'Notable Capital', year: '2026', role: 'NextGen AI Fellowship', location: 'Menlo Park, CA' },

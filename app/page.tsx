@@ -15,6 +15,8 @@ import {
   PROFILE,
   PROGRAMS,
   PROJECTS,
+  RESEARCH,
+  TEACHING,
   WORK,
 } from '@/data/site';
 
@@ -53,6 +55,8 @@ export default function Home() {
           <ExperienceTabs
             tabs={[
               { id: 'work', label: 'Work', items: WORK },
+              { id: 'research', label: 'Research', items: RESEARCH },
+              { id: 'teaching', label: 'Teaching', items: TEACHING },
               { id: 'involvement', label: 'Involvement', items: INVOLVEMENT },
               { id: 'programs', label: 'Programs', items: PROGRAMS },
             ]}
