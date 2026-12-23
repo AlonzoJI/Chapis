@@ -29,9 +29,9 @@ export const WORK: ExperienceItem[] = [
 ];
 
 export const INVOLVEMENT: ExperienceItem[] = [
-  { name: 'Collide Capital', year: '2026–Present', role: 'Campus Scout', location: 'New York, NY' },
-  { name: 'Notable Capital', year: '2026', role: 'NextGen AI Fellowship', location: 'Menlo Park, CA' },
-  { name: '8VC', year: '2026', role: '8VC Fellow', location: 'Austin, TX' },
+  { logo: '/logos/collide_capital_logo.jpeg', name: 'Collide Capital', year: '2026–Present', role: 'Campus Scout', location: 'New York, NY' },
+  { logo: '/logos/notable_capital_logo.jpeg', name: 'Notable Capital', year: '2026', role: 'NextGen AI Fellowship', location: 'Menlo Park, CA' },
+  { logo: '/logos/8vc_logo.jpeg', name: '8VC', year: '2026', role: '8VC Fellow', location: 'Austin, TX' },
   { logo: '/logos/mlt_logo.jpeg', name: 'Management Leadership for Tomorrow', year: '2024–Present', role: '2027 Career Prep Fellow', location: 'Bethesda, MD' },
   { logo: '/logos/seousa_logo.jpeg', name: 'Sponsors for Educational Opportunity', year: '2025', role: 'Tech Developer', location: 'New York, NY' },
   { logo: '/logos/colorstack_logo.jpeg', name: 'ColorStack', year: '2023–Present', role: 'Member', location: 'New York, NY' },
@@ -40,7 +40,7 @@ export const INVOLVEMENT: ExperienceItem[] = [
 ];
 
 const PROGRAMS_RAW: ProgramItem[] = [
-  { name: 'JPMorganChase', program: 'Code for Good Hackathon', year: '2025', location: 'Columbus, OH' },
+  { logo: '/logos/jpmorganchase_logo.jpeg', name: 'JPMorganChase', program: 'Code for Good Hackathon', year: '2025', location: 'Columbus, OH' },
   { logo: '/logos/bloomberg_logo.jpeg', name: 'Bloomberg', program: 'Decoded: Data at Bloomberg', year: '2025', location: 'Princeton, NJ' },
   { logo: '/logos/deloitte_logo.jpeg', name: 'Deloitte', program: 'Leadership Allyship & Mentorship Program', year: '2025', location: 'Dallas, TX' },
   { logo: '/logos/uber_logo.jpeg', name: 'Uber', program: 'Career Prep Fellowship', year: '2024', location: 'San Francisco, CA' },
