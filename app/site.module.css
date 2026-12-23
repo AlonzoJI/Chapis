@@ -8,6 +8,63 @@
 .intro {
   margin-bottom: 80px;
 }
+
+/* Home page: the intro fills the first screen on its own, and the rest of the
+   page starts below the fold. */
+.page.home {
+  padding-top: 0;
+}
+.home .intro {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px 0 96px;
+  margin-bottom: 40px;
+}
+.home .intro .cta {
+  align-self: flex-start;
+}
+.scrollCue {
+  position: absolute;
+  left: 0;
+  bottom: 32px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.scrollCue:hover,
+.scrollCue:focus-visible {
+  color: var(--text);
+}
+
+/* Pieces of the intro come in from a blur, one after another, as the opening
+   painting fades (or on load, when this session already entered). */
+:global(html.opening-leaving) .home .intro > *,
+:global(html.opening-seen) .home .intro > * {
+  animation: blurIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.home .intro > :nth-child(2) { animation-delay: 0.12s; }
+.home .intro > :nth-child(3) { animation-delay: 0.24s; }
+.home .intro > :nth-child(4) { animation-delay: 0.5s; }
+@keyframes blurIn {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(html.opening-leaving) .home .intro > *,
+  :global(html.opening-seen) .home .intro > * {
+    animation: none;
+  }
+}
 .introHead {
   display: flex;
   align-items: baseline;

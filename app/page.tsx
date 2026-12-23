@@ -30,7 +30,7 @@ export default function Home() {
     <>
       <IdleController />
 
-      <main className={styles.page} data-behind="opening gallery">
+      <main className={`${styles.page} ${styles.home}`} data-behind="opening gallery">
         <header id="about" className={styles.intro}>
           <div className={styles.introHead}>
             <h1 className={styles.name}>{PROFILE.name}</h1>
@@ -41,6 +41,9 @@ export default function Home() {
           </div>
           <a className={styles.cta} href={PROFILE.cta.href} target="_blank" rel="noopener noreferrer">
             {PROFILE.cta.label} <span aria-hidden>→</span>
+          </a>
+          <a className={styles.scrollCue} href="#experience">
+            experience <span aria-hidden>↓</span>
           </a>
         </header>
 
