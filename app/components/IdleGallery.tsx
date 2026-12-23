@@ -17,8 +17,8 @@ import { holdInert } from '@/app/lib/inertBackground';
 import { ShuffleBag } from '@/app/lib/shuffleBag';
 import styles from './IdleGallery.module.css';
 
-/** Open the gallery automatically after a stretch with no input. */
-export const IDLE_ON_INACTIVITY = true;
+/** Open the gallery automatically after a stretch with no input. Off: it surprised visitors with music. */
+export const IDLE_ON_INACTIVITY = false;
 export const INACTIVITY_MS = 60_000;
 /** Time per painting when muted or when Spotify is unavailable. */
 const FALLBACK_MS = 30_000;

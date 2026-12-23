@@ -285,15 +285,6 @@ export function cueClip(song: Song, mode: MusicMode): boolean {
 }
 
 /**
- * Tries to autoplay Sentry on the opening screen. Most browsers block sound
- * until the visitor interacts, so this usually ends up 'blocked' until
- * nudgePlayback() runs from their first click, tap or key press.
- */
-export function startOpener() {
-  return playClip(OPENER.song, 'opening');
-}
-
-/**
  * Retries play() for a clip that has not started. Call it from a user
  * gesture (pointerdown, keydown) so the browser allows audio.
  */
