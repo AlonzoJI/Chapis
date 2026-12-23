@@ -19,7 +19,7 @@ export const PROFILE = {
 };
 
 export const WORK: ExperienceItem[] = [
-  { logo: '/logos/stealth_ai_startup_logo.jpeg', name: 'Stealth AI Startup, backed by a16z', year: '2026–Present', role: 'Building Applied AI & Product' },
+  { logo: '/logos/stealth_ai_startup_logo.jpeg', name: 'Stealth AI Startup, backed by Notable Capital', year: '2025–Present', role: 'Building Applied AI & Product' },
   { logo: '/logos/autodesk_logo.jpeg', name: 'Autodesk', year: '2026', role: 'Associate Product Manager Intern' },
   { logo: '/logos/capital_one_logo.jpeg', name: 'Capital One', year: '2025', role: 'Associate Product Manager Intern' },
   { logo: '/logos/capital_one_logo.jpeg', name: 'Capital One', year: '2024', role: 'Software Engineer Intern' },
