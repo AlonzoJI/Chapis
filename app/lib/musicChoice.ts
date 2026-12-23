@@ -44,3 +44,8 @@ export function setMusicChoice(choice: 'yes' | 'no') {
 export function applyStoredMusicChoice() {
   if (getMusicChoice() === 'no') setMuted(true);
 }
+
+/** The gallery's mute button: flips the saved answer so it sticks for the session. */
+export function toggleMusicChoice() {
+  setMusicChoice(getMusicChoice() === 'no' ? 'yes' : 'no');
+}

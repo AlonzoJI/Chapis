@@ -98,6 +98,18 @@ export default function OpeningScreen({ onIdle }: { onIdle: () => void }) {
     if (withMusic) playClip(OPENER.song, 'opening');
   };
 
+  // Changes the answer after the fact. Turning music on runs inside the
+  // click, so the browser lets the song start.
+  const toggleMusic = () => {
+    if (choice === 'yes') {
+      setMusicChoice('no');
+      stopMusic();
+    } else {
+      setMusicChoice('yes');
+      playClip(OPENER.song, 'opening');
+    }
+  };
+
   const enter = () => {
     if (leaving) return;
     stopMusic();
@@ -161,6 +173,9 @@ export default function OpeningScreen({ onIdle }: { onIdle: () => void }) {
         </button>
         <button type="button" className={styles.button} onClick={onIdle} aria-label="idle: open the painting gallery">
           idle
+        </button>
+        <button type="button" className={styles.button} onClick={toggleMusic} aria-pressed={choice === 'yes'}>
+          {choice === 'yes' ? 'music off' : 'music on'}
         </button>
       </div>
     </div>

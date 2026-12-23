@@ -9,9 +9,9 @@ import {
   nudgePlayback,
   getServerMusicState,
   onClipEnd,
-  setMuted,
   subscribeMusic,
 } from '@/app/lib/music';
+import { toggleMusicChoice } from '@/app/lib/musicChoice';
 import { paintingAlt, paintingImageStyle } from '@/app/lib/framing';
 import { holdInert } from '@/app/lib/inertBackground';
 import { ShuffleBag } from '@/app/lib/shuffleBag';
@@ -206,7 +206,7 @@ export default function IdleGallery({ onExit, pinnedId = null }: Props) {
       }
       if (e.key === 'm' || e.key === 'M') {
         e.preventDefault();
-        setMuted(!getMusicState().muted);
+        toggleMusicChoice();
         return;
       }
       if (e.key === 'Escape') { e.preventDefault(); onExit(); return; }
@@ -344,7 +344,7 @@ export default function IdleGallery({ onExit, pinnedId = null }: Props) {
             className={styles.mute}
             data-idle-control
             aria-keyshortcuts="M"
-            onClick={() => setMuted(!music.muted)}
+            onClick={toggleMusicChoice}
           >
             {music.muted ? 'unmute' : 'mute'} <span className={styles.key} aria-hidden>M</span>
           </button>
