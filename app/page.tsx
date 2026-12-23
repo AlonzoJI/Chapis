@@ -47,7 +47,7 @@ export default function Home() {
             {PROFILE.cta.label} <span aria-hidden>→</span>
           </a>
           <a className={styles.scrollCue} href="#experience">
-            experience <span aria-hidden>↓</span>
+            learn more about me :) <span aria-hidden>↓</span>
           </a>
         </header>
 

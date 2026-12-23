@@ -9,9 +9,9 @@ export type ContactLink = { label: string; value: string; action: string; href: 
 
 export const PROFILE = {
   name: 'Jared Alonzo',
-  location: 'San Francisco, CA',
+  location: 'Washington, DC',
   bio: [
-    "Welcome. You can call me Chapis. I am a Product Manager at Autodesk. I’m a first-generation Guatemalan-American from Cincinnati, Ohio. I am currently based in San Francisco, CA.",
+    "Welcome. You can call me Chapis. I’m a first-generation Guatemalan-American from Cincinnati, Ohio. I am currently based in Washington, DC.",
     "I am passionate about Traveling, Gastronomy, Pedagogy and Sports. I am a Cincinnati Bengals, Ohio State Buckeyes, Liverpool FC and Denver Nuggets fan.",
     "Currently studying Computer Science and Engineering + Theoretical Mathematics at The Ohio State University, with a minor in Education.",
     "I am always excited to connect. Feel free to reach out."
