@@ -1,11 +1,11 @@
-import Link from 'next/link';
 import ExperienceTabs from './components/ExperienceTabs';
 import IdleController from './components/IdleController';
 import IdleLink from './components/IdleLink';
 import ProjectList from './components/ProjectList';
 import VisitorMap from './components/VisitorMap';
+import WritingList, { type WritingItem } from './components/WritingList';
 import styles from './site.module.css';
-import { WRITING, getPost, type WritingEntry } from '@/data/posts';
+import { FEATURED_WRITING_COUNT, WRITING, getPost, type WritingEntry } from '@/data/posts';
 import {
   CLOSING_LINE,
   CONTACT,
@@ -29,30 +29,12 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-function WritingRow({ entry }: { entry: WritingEntry }) {
-  if ('href' in entry) {
-    return (
-      <a href={entry.href} className={styles.postRow} target="_blank" rel="noopener noreferrer">
-        <span className={styles.postTitle}>
-          {entry.title}
-          <span className={styles.postMarker} aria-hidden>↗</span>
-        </span>
-        <span className={styles.postDate}>{entry.date}</span>
-      </a>
-    );
-  }
-
+/** Resolved on the server so the full post text stays out of the browser bundle. */
+function toWritingItem(entry: WritingEntry): WritingItem {
+  if ('href' in entry) return { ...entry, external: true };
   const post = getPost(entry.slug);
   if (!post) throw new Error(`WRITING lists an unknown post: ${entry.slug}`);
-  return (
-    <Link href={`/writing/${post.slug}`} className={styles.postRow}>
-      <span className={styles.postTitle}>
-        {post.title}
-        <span className={styles.postMarker} aria-hidden>→</span>
-      </span>
-      <span className={styles.postDate}>{post.date}</span>
-    </Link>
-  );
+  return { title: post.title, date: post.date, href: `/writing/${post.slug}`, external: false };
 }
 
 export default function Home() {
@@ -94,13 +76,7 @@ export default function Home() {
         </Section>
 
         <Section id="writing" title="Writing">
-          <ul className={styles.postList}>
-            {WRITING.map(entry => (
-              <li key={'href' in entry ? entry.href : entry.slug} className={styles.post}>
-                <WritingRow entry={entry} />
-              </li>
-            ))}
-          </ul>
+          <WritingList items={WRITING.map(toWritingItem)} featured={FEATURED_WRITING_COUNT} />
         </Section>
 
         <Section id="last-visitor" title="Last Visitor">

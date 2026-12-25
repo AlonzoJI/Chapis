@@ -1,6 +1,5 @@
 // POSTS holds the full text of each post; each one renders at /writing/[slug].
-// WRITING is the list on the home page, in display order. Posts left out of it
-// keep their page, so old links still work.
+// WRITING is the list on the home page, in display order.
 
 export type Post = {
   slug: string;
@@ -21,7 +20,14 @@ export type WritingEntry = { slug: string } | { title: string; date: string; hre
 export const WRITING: WritingEntry[] = [
   { title: 'Laggards, Luddites, and the Lost', date: '2026', href: 'https://chapisalonzo.substack.com/p/laggards-luddites-and-the-lost' },
   { slug: 'miguel-angel-asturias-came-home' },
+  { slug: 'designing-for-the-most-excluded' },
+  { slug: 'my-favorite-movie-y-tu-mama-tambien' },
+  { slug: 'what-food-means' },
+  { slug: 'the-sign' },
 ];
+
+/** Pieces shown before "show more". The rest stay hidden until asked for. */
+export const FEATURED_WRITING_COUNT = 2;
 
 export const POSTS: Post[] = [
   {
