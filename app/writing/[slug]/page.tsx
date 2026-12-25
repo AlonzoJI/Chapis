@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import styles from '../../site.module.css';
-import { POSTS, getPost } from '@/data/posts';
+import { POSTS, blockText, getPost, type Block, type Inline } from '@/data/posts';
 
 export const dynamicParams = false;
 
@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: PageProps<'/writing/[slug]'>)
   const post = getPost(slug);
   if (!post) return {};
 
-  const description = post.lede ?? post.paragraphs[0];
+  const firstParagraph = post.paragraphs.find(block => typeof block === 'string' || Array.isArray(block));
+  const description = post.lede ?? (firstParagraph ? blockText(firstParagraph) : undefined);
   return {
     title: `${post.title} | Jared Alonzo`,
     description,
@@ -27,6 +28,33 @@ export async function generateMetadata({ params }: PageProps<'/writing/[slug]'>)
       type: 'article',
     },
   };
+}
+
+function InlineText({ parts }: { parts: Inline[] }) {
+  return parts.map((part, i) => {
+    if (typeof part === 'string') return part;
+    if ('note' in part) {
+      return (
+        <sup key={i} className={styles.noteRef}>
+          <a id={`note-ref-${part.note}`} href={`#note-${part.note}`} aria-label={`Note ${part.note}`}>{part.note}</a>
+        </sup>
+      );
+    }
+    return <a key={i} href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>;
+  });
+}
+
+function PostBlock({ block }: { block: Block }) {
+  if (typeof block === 'string') return <p>{block}</p>;
+  if (Array.isArray(block)) return <p><InlineText parts={block} /></p>;
+  if ('heading' in block) return <h2 className={styles.postHeading}>{block.heading}</h2>;
+  return (
+    <p>
+      {block.lines.map((line, i) => (
+        <span key={line}>{i > 0 && <br />}{line}</span>
+      ))}
+    </p>
+  );
 }
 
 export default async function WritingPage({ params }: PageProps<'/writing/[slug]'>) {
@@ -52,8 +80,19 @@ export default async function WritingPage({ params }: PageProps<'/writing/[slug]
 
         <div className={styles.postContent}>
           {post.lede && <p className={styles.lede}>{post.lede}</p>}
-          {post.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          {post.paragraphs.map((block, i) => <PostBlock key={i} block={block} />)}
         </div>
+
+        {post.notes && (
+          <ol className={styles.postNotes}>
+            {post.notes.map((note, i) => (
+              <li key={i} id={`note-${i + 1}`}>
+                <InlineText parts={note} />{' '}
+                <a href={`#note-ref-${i + 1}`} aria-label={`Back to note ${i + 1} in the text`}>↩</a>
+              </li>
+            ))}
+          </ol>
+        )}
       </article>
 
       <footer className={styles.articleFoot}>

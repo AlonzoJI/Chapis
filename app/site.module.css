@@ -405,6 +405,58 @@
 .postContent p:last-child {
   margin-bottom: 0;
 }
+.postHeading {
+  margin: 40px 0 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.postContent .postHeading:first-child {
+  margin-top: 0;
+}
+.postContent a,
+.postNotes a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+.postContent a:hover,
+.postNotes a:hover {
+  text-decoration-color: currentColor;
+}
+.noteRef {
+  font-family: var(--font-mono);
+  font-size: 0.65em;
+  line-height: 0;
+  margin-left: 1px;
+}
+.noteRef a {
+  text-decoration: none;
+  color: var(--muted);
+}
+.postNotes {
+  list-style: decimal;
+  margin-top: 40px;
+  padding: 20px 0 0 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.postNotes li::marker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.postNotes li + li {
+  margin-top: 8px;
+}
+:target {
+  scroll-margin-top: 24px;
+}
 .lede {
   font-style: italic;
   color: var(--muted);
