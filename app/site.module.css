@@ -10,18 +10,20 @@
 }
 
 /* Home page: the intro fills the first screen on its own, and the rest of the
-   page starts below the fold. */
+   page starts below the fold. Phone toolbars collapse and make the visible area
+   taller, so the height uses the largest viewport (lvh). --toolbar is the
+   difference; it keeps the text and scroll cue inside the smallest one (svh). */
 .page.home {
   padding-top: 0;
 }
 .home .intro {
+  --toolbar: calc(100lvh - 100svh);
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 100lvh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 72px 0 96px;
+  padding: 72px 0 calc(96px + var(--toolbar));
   margin-bottom: 40px;
 }
 .home .intro .cta {
@@ -30,7 +32,7 @@
 .scrollCue {
   position: absolute;
   left: 0;
-  bottom: 32px;
+  bottom: calc(32px + var(--toolbar));
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -484,6 +486,10 @@
 @media (max-width: 560px) {
   .page {
     padding: 72px 16px 32px;
+  }
+  /* Some phone browsers also draw the page behind a see-through toolbar. */
+  .home .intro {
+    margin-bottom: 96px;
   }
   .section {
     margin-bottom: 64px;

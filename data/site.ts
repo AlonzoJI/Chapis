@@ -77,10 +77,12 @@ export const PROGRAMS: ExperienceItem[] = PROGRAMS_RAW.map(p => ({
 }));
 
 export const PROJECTS: Project[] = [
+  { name: 'StackSense', desc: "Open-source cost monitoring for LLM apps. It tracks the cost, tokens and latency of every call across 39 AI providers, runs on your own database and tells you what to cut.", tags: ['Python', 'LLM observability', 'Open source'], link: 'https://stacksense.xyz/' },
   { name: 'Stora', desc: "Ships iOS and Android apps to the App Store and Google Play straight from a GitHub repo. Agents handle compliance checks, screenshots, store listings and submission.", tags: ['AI agents', 'MCP', 'GitHub Actions'], link: 'https://www.stora.sh/' },
+  { name: 'Goatola', desc: "A personal Mac app that replaces Granola. It records calls without a bot, transcribes them on the Mac and uses the AI model you pick to turn rough notes into clean ones.", tags: ['Swift', 'SwiftUI', 'Core Audio', 'SQLite', 'MCP'], link: 'https://github.com/AlonzoJI/goatola' },
   { name: 'EV Adoption Modeling, Station1', desc: "Modeled US and China electric vehicle adoption under four climate policy scenarios in GCAM, calibrated on 20 years of sales, fuel cost and emissions data against IEA benchmarks.", tags: ['GCAM', 'Python', 'R'], link: 'https://www.station1.org/projects' },
-  { name: 'SWF Impact Platform, JPMorgan Code for Good', desc: "Won JPMorgan Chase's Code for Good hackathon with a platform that shows donors how the Sturge-Weber Foundation spends every dollar they give.", tags: ['PostgreSQL', 'Express', 'React', 'Node.js', 'TypeScript', 'Prisma', 'Supabase', 'OpenAI'], link: 'https://github.com/cfgcolumbus26/Team-6' },
   { name: 'Hue: AI Language Coach', desc: "An AI speaking coach for English learners. Hold a one-on-one conversation and get scored on fluency, on the web or in the iOS app.", tags: ['React', 'TypeScript', 'Vite', 'Supabase', 'Gemini', 'Swift'], link: 'https://hue-teal.vercel.app/' },
+  { name: 'SWF Impact Platform, JPMorgan Code for Good', desc: "Won JPMorgan Chase's Code for Good hackathon with a platform that shows donors how the Sturge-Weber Foundation spends every dollar they give.", tags: ['PostgreSQL', 'Express', 'React', 'Node.js', 'TypeScript', 'Prisma', 'Supabase', 'OpenAI'], link: 'https://github.com/cfgcolumbus26/Team-6' },
   { name: 'QuikChek', desc: "A news and fact-checking app for Gen Z. It checks TikTok links in real time by transcribing the audio and comparing the claims across multiple sources.", tags: ['React', 'Express', 'PostgreSQL', 'Gemini', 'Whisper'], link: 'https://quik-chek.vercel.app' },
   { name: 'SkillBridge', desc: "A command-line tool that reviews your résumé and writes a new one. It reads PDF or Word files, drafts impact bullets with GPT and outputs LaTeX.", tags: ['Node.js', 'OpenAI API', 'LaTeX'], link: 'https://github.com/AlonzoJI/SkillBridge' },
   { name: 'NetPay', desc: "A Rails app for splitting trip costs. It tracks who came and what each person spent, then works out the fewest payments needed to settle up.", tags: ['Rails 8', 'Hotwire', 'Tailwind CSS', 'SQLite'], link: 'https://github.com/cse3901-osu-2026sp-910/hexcode_final_project' },
@@ -89,7 +91,7 @@ export const PROJECTS: Project[] = [
 ];
 
 /** Projects shown before "show more". The rest stay hidden until asked for. */
-export const FEATURED_PROJECT_COUNT = 4;
+export const FEATURED_PROJECT_COUNT = 5;
 
 export const CONTACT_INTRO = "If anything here resonated, the easiest way to connect is the link below. I read every message.";
 

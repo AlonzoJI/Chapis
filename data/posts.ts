@@ -1,4 +1,6 @@
-// Blog posts, newest first. Each one renders at /writing/[slug].
+// POSTS holds the full text of each post; each one renders at /writing/[slug].
+// WRITING is the list on the home page, in display order. Posts left out of it
+// keep their page, so old links still work.
 
 export type Post = {
   slug: string;
@@ -13,9 +15,17 @@ export function getPost(slug: string): Post | undefined {
   return POSTS.find(post => post.slug === slug);
 }
 
+/** A row in the Writing list: a post on this site, or a link to one elsewhere. */
+export type WritingEntry = { slug: string } | { title: string; date: string; href: string };
+
+export const WRITING: WritingEntry[] = [
+  { title: 'Laggards, Luddites, and the Lost', date: '2026', href: 'https://chapisalonzo.substack.com/p/laggards-luddites-and-the-lost' },
+  { slug: 'miguel-angel-asturias-came-home' },
+];
+
 export const POSTS: Post[] = [
   {
-    slug: 'miguel-angel-asturias-came-home', date: '2026', title: 'Miguel Ángel Asturias Came Home',
+    slug: 'miguel-angel-asturias-came-home', date: '2026', title: 'Asturias’ Wake',
     hero: '/blog/miguel-angel-asturias.jpg',
     paragraphs: [
       'I recently found myself in Guatemala for a beautiful wedding. By pure coincidence, my trip lined up with the public wake of Miguel Ángel Asturias, our first Nobel laureate.',

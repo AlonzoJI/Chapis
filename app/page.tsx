@@ -5,7 +5,7 @@ import IdleLink from './components/IdleLink';
 import ProjectList from './components/ProjectList';
 import VisitorMap from './components/VisitorMap';
 import styles from './site.module.css';
-import { POSTS } from '@/data/posts';
+import { WRITING, getPost, type WritingEntry } from '@/data/posts';
 import {
   CLOSING_LINE,
   CONTACT,
@@ -26,6 +26,32 @@ function Section({ id, title, children }: { id: string; title: string; children:
       <h2 id={`${id}-title`} className={styles.sectionTitle}>{title}</h2>
       {children}
     </section>
+  );
+}
+
+function WritingRow({ entry }: { entry: WritingEntry }) {
+  if ('href' in entry) {
+    return (
+      <a href={entry.href} className={styles.postRow} target="_blank" rel="noopener noreferrer">
+        <span className={styles.postTitle}>
+          {entry.title}
+          <span className={styles.postMarker} aria-hidden>↗</span>
+        </span>
+        <span className={styles.postDate}>{entry.date}</span>
+      </a>
+    );
+  }
+
+  const post = getPost(entry.slug);
+  if (!post) throw new Error(`WRITING lists an unknown post: ${entry.slug}`);
+  return (
+    <Link href={`/writing/${post.slug}`} className={styles.postRow}>
+      <span className={styles.postTitle}>
+        {post.title}
+        <span className={styles.postMarker} aria-hidden>→</span>
+      </span>
+      <span className={styles.postDate}>{post.date}</span>
+    </Link>
   );
 }
 
@@ -69,15 +95,9 @@ export default function Home() {
 
         <Section id="writing" title="Writing">
           <ul className={styles.postList}>
-            {POSTS.map(post => (
-              <li key={post.slug} className={styles.post}>
-                <Link href={`/writing/${post.slug}`} className={styles.postRow}>
-                  <span className={styles.postTitle}>
-                    {post.title}
-                    <span className={styles.postMarker} aria-hidden>→</span>
-                  </span>
-                  <span className={styles.postDate}>{post.date}</span>
-                </Link>
+            {WRITING.map(entry => (
+              <li key={'href' in entry ? entry.href : entry.slug} className={styles.post}>
+                <WritingRow entry={entry} />
               </li>
             ))}
           </ul>
