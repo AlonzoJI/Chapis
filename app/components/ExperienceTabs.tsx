@@ -1,9 +1,12 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import type { ExperienceItem } from '@/data/site';
 import styles from '@/app/site.module.css';
+
+/** On phones, the tabs after this many start a second row. */
+const MOBILE_ROW_LENGTH = 3;
 
 type Tab = { id: string; label: string; items: ExperienceItem[] };
 
@@ -54,8 +57,9 @@ export default function ExperienceTabs({ tabs }: { tabs: Tab[] }) {
     <>
       <div className={styles.tabs} role="tablist" aria-label="Experience type">
         {tabs.map((tab, i) => (
+          <Fragment key={tab.id}>
+          {i === MOBILE_ROW_LENGTH && <span className={styles.tabBreak} aria-hidden />}
           <button
-            key={tab.id}
             type="button"
             role="tab"
             id={`tab-${tab.id}`}
@@ -66,6 +70,7 @@ export default function ExperienceTabs({ tabs }: { tabs: Tab[] }) {
           >
             {tab.label}
           </button>
+          </Fragment>
         ))}
       </div>
       <div ref={viewportRef} className={styles.carousel}>

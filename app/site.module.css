@@ -140,6 +140,20 @@
   gap: 6px;
   margin-bottom: 20px;
 }
+.tabBreak {
+  display: none;
+}
+@media (max-width: 560px) {
+  .tabBreak {
+    display: block;
+    flex-basis: 100%;
+    height: 0;
+  }
+  /* The break sits on its own empty row, so two half gaps make one. */
+  .tabs {
+    row-gap: 3px;
+  }
+}
 .tab {
   padding: 6px 14px;
   font-family: var(--font-mono);
