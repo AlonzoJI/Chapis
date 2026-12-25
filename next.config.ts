@@ -4,6 +4,16 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  async redirects() {
+    return [
+      // The Statloom essay's first URL, from before it was renamed Phantom Commits.
+      {
+        source: "/writing/when-a-database-commits-but-your-application-thinks-it-failed",
+        destination: "/writing/phantom-commits",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     // 85 is used for the full-screen paintings (opening screen and idle gallery).
     qualities: [75, 85],

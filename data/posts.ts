@@ -38,7 +38,7 @@ export function getPost(slug: string): Post | undefined {
 export type WritingEntry = { slug: string } | { title: string; date: string; href: string };
 
 export const WRITING: WritingEntry[] = [
-  { slug: 'when-a-database-commits-but-your-application-thinks-it-failed' },
+  { slug: 'phantom-commits' },
   { slug: 'laggards-luddites-and-the-lost' },
   { slug: 'miguel-angel-asturias-came-home' },
   { slug: 'designing-for-the-most-excluded' },
@@ -52,8 +52,8 @@ export const FEATURED_WRITING_COUNT = 3;
 
 export const POSTS: Post[] = [
   {
-    slug: 'when-a-database-commits-but-your-application-thinks-it-failed', date: '2026',
-    title: 'What Happens When a Database Commits but Your Application Thinks It Failed?',
+    slug: 'phantom-commits', date: '2026',
+    title: 'Phantom Commits',
     lede: 'How Statloom reconciles the uncertain outcome of a PostgreSQL commit after a connection failure.',
     paragraphs: [
       'A Statloom worker finishes a job by updating the job row and storing its result in one PostgreSQL transaction. After COMMIT, it acknowledges the Kafka delivery. That ordering is straightforward until the connection fails at the commit boundary: the database may have committed the transaction, or it may never have received COMMIT. The client exception does not distinguish the two.',
