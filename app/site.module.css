@@ -4,9 +4,11 @@
   padding: 96px 24px 40px;
 }
 
-/* Focused only by SectionLink after a jump, so no outline is needed. */
+/* Focused only by SectionLink or ArrivalScroll after a jump, so no outline is needed. */
 .intro:focus,
-.section:focus {
+.section:focus,
+.postNotes li:focus,
+.noteRef span:focus {
   outline: none;
 }
 
@@ -427,6 +429,31 @@
 .postContent a:hover,
 .postNotes a:hover {
   text-decoration-color: currentColor;
+}
+.inlineCode,
+.codeBlock {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+.inlineCode {
+  padding: 1px 5px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--tile);
+}
+.codeBlock {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--tile);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre;
+}
+@media (max-width: 560px) {
+  .codeBlock { padding: 12px; font-size: 12px; }
 }
 .noteRef {
   font-family: var(--font-mono);

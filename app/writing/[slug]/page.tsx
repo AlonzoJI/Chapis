@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import BackToSection from '@/app/components/BackToSection';
+import SectionLink from '@/app/components/SectionLink';
 import styles from '../../site.module.css';
 import { POSTS, blockText, getPost, type Block, type Inline } from '@/data/posts';
 
@@ -36,10 +37,13 @@ function InlineText({ parts }: { parts: Inline[] }) {
     if ('note' in part) {
       return (
         <sup key={i} className={styles.noteRef}>
-          <a id={`note-ref-${part.note}`} href={`#note-${part.note}`} aria-label={`Note ${part.note}`}>{part.note}</a>
+          <span id={`note-ref-${part.note}`} tabIndex={-1}>
+            <SectionLink section={`note-${part.note}`} label={`Note ${part.note}`}>{part.note}</SectionLink>
+          </span>
         </sup>
       );
     }
+    if ('code' in part) return <code key={i} className={styles.inlineCode}>{part.code}</code>;
     return <a key={i} href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>;
   });
 }
@@ -48,6 +52,7 @@ function PostBlock({ block }: { block: Block }) {
   if (typeof block === 'string') return <p>{block}</p>;
   if (Array.isArray(block)) return <p><InlineText parts={block} /></p>;
   if ('heading' in block) return <h2 className={styles.postHeading}>{block.heading}</h2>;
+  if ('code' in block) return <pre className={styles.codeBlock}><code>{block.code}</code></pre>;
   return (
     <p>
       {block.lines.map((line, i) => (
@@ -64,7 +69,7 @@ export default async function WritingPage({ params }: PageProps<'/writing/[slug]
 
   return (
     <main className={styles.page}>
-      <Link href="/#writing" className={styles.back}>← All writing</Link>
+      <BackToSection section="writing" className={styles.back}>← All writing</BackToSection>
 
       <article>
         <header className={styles.articleHead}>
@@ -86,9 +91,9 @@ export default async function WritingPage({ params }: PageProps<'/writing/[slug]
         {post.notes && (
           <ol className={styles.postNotes}>
             {post.notes.map((note, i) => (
-              <li key={i} id={`note-${i + 1}`}>
+              <li key={i} id={`note-${i + 1}`} tabIndex={-1}>
                 <InlineText parts={note} />{' '}
-                <a href={`#note-ref-${i + 1}`} aria-label={`Back to note ${i + 1} in the text`}>↩</a>
+                <SectionLink section={`note-ref-${i + 1}`} label={`Back to note ${i + 1} in the text`}>↩</SectionLink>
               </li>
             ))}
           </ol>
@@ -96,7 +101,7 @@ export default async function WritingPage({ params }: PageProps<'/writing/[slug]
       </article>
 
       <footer className={styles.articleFoot}>
-        <Link href="/#writing" className={styles.back}>← Back to Jared Alonzo</Link>
+        <BackToSection section="writing" className={styles.back}>← Back to Jared Alonzo</BackToSection>
       </footer>
     </main>
   );

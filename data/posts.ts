@@ -1,14 +1,15 @@
 // POSTS holds the full text of each post; each one renders at /writing/[slug].
 // WRITING is the list on the home page, in display order.
 
-/** Inline text: plain words, a link, or a footnote marker pointing at notes[note - 1]. */
-export type Inline = string | { text: string; href: string } | { note: number };
+/** Inline text: plain words, a link, inline code, or a footnote marker pointing at notes[note - 1]. */
+export type Inline = string | { text: string; href: string } | { code: string } | { note: number };
 
 /**
  * One block of a post. A string is a plain paragraph; an Inline[] is a
- * paragraph with links or footnote markers; lines keep their line breaks.
+ * paragraph with links, code or footnote markers; lines keep their line
+ * breaks; code is a preformatted block.
  */
-export type Block = string | Inline[] | { heading: string } | { lines: string[] };
+export type Block = string | Inline[] | { heading: string } | { lines: string[] } | { code: string };
 
 export type Post = {
   slug: string;
@@ -24,8 +25,9 @@ export type Post = {
 /** The words of a block without markup, for page descriptions. */
 export function blockText(block: Block): string {
   if (typeof block === 'string') return block;
-  if (Array.isArray(block)) return block.map(part => typeof part === 'string' ? part : 'text' in part ? part.text : '').join('');
-  return 'heading' in block ? block.heading : block.lines.join(' ');
+  if (Array.isArray(block)) return block.map(part => typeof part === 'string' ? part : 'text' in part ? part.text : 'code' in part ? part.code : '').join('');
+  if ('heading' in block) return block.heading;
+  return 'lines' in block ? block.lines.join(' ') : block.code;
 }
 
 export function getPost(slug: string): Post | undefined {
@@ -36,6 +38,7 @@ export function getPost(slug: string): Post | undefined {
 export type WritingEntry = { slug: string } | { title: string; date: string; href: string };
 
 export const WRITING: WritingEntry[] = [
+  { slug: 'when-a-database-commits-but-your-application-thinks-it-failed' },
   { slug: 'laggards-luddites-and-the-lost' },
   { slug: 'miguel-angel-asturias-came-home' },
   { slug: 'designing-for-the-most-excluded' },
@@ -48,6 +51,36 @@ export const WRITING: WritingEntry[] = [
 export const FEATURED_WRITING_COUNT = 2;
 
 export const POSTS: Post[] = [
+  {
+    slug: 'when-a-database-commits-but-your-application-thinks-it-failed', date: '2026',
+    title: 'What Happens When a Database Commits but Your Application Thinks It Failed?',
+    lede: 'How Statloom reconciles the uncertain outcome of a PostgreSQL commit after a connection failure.',
+    paragraphs: [
+      'A Statloom worker finishes a job by updating the job row and storing its result in one PostgreSQL transaction. After COMMIT, it acknowledges the Kafka delivery. That ordering is straightforward until the connection fails at the commit boundary: the database may have committed the transaction, or it may never have received COMMIT. The client exception does not distinguish the two.',
+      'Treating every commit-time connection error as a rollback invites a blind retry against a result that may already be durable. Treating it as success lets the queue advance without proof that the database accepted the outcome. Statloom instead treats it as an unknown outcome and asks PostgreSQL again through a fresh connection.',
+      'The completion write is fenced by the ownership established when the worker claimed the job. A worker can only complete the attempt it still owns:',
+      { code: `UPDATE job
+SET status='succeeded', claimed_by=NULL,
+    lease_expires_at=NULL, finished_at=now()
+WHERE id=:id AND status='running'
+  AND claimed_by=:w AND attempt_count=:a
+RETURNING id` },
+      'The transaction inserts the result with that update. A stale worker, or one whose attempt has been superseded, matches no row and cannot add another result. The schema also keeps a unique result per job and rejects a succeeded job without its result. Those constraints protect the durable job outcome; they do not imply exactly-once computation. Work may be re-offered after an uncertain connection failure, but only one fenced completion can become the durable result.',
+      { heading: 'Faults at the commit boundary' },
+      ['The tests use a small, test-only TCP proxy rather than a mocked ', { code: 'commit()' }, ' exception. It recognizes psycopg’s cleartext simple-query COMMIT and can arm one fault for the next command. That makes the client error follow real PostgreSQL traffic while allowing the test to control which side of the boundary survives.'],
+      'In the first experiment, the proxy forwards COMMIT, waits for PostgreSQL’s reply, drops the reply, and resets the client connection. The transaction commits; a direct connection sees the completed job and its result. The worker still receives a driver error because its connection never received the acknowledgement.',
+      'In the second experiment, the proxy closes both sides before forwarding COMMIT. PostgreSQL never receives the command. After it observes the lost connection, it aborts the unfinished transaction. The worker sees an invalidated connection in both cases, but the durable state is different. This is why the error is classified as an unknown outcome rather than proof of rollback.',
+      'The less obvious case is a connection loss while PostgreSQL is still holding the transaction open. The proxy accepts COMMIT from the worker, holds it instead of forwarding it, then resets only the worker side. PostgreSQL’s side remains connected to the proxy. The original transaction has already performed the fenced completion update and result insert, so it still holds the job row lock, but it has neither committed nor aborted.',
+      'A fresh connection reads the committed version of the row: it is still running, still owned by the original worker, and still on the same attempt. That observation does not show that the first completion disappeared; it only shows that the transaction is not visible yet. A re-offer of the completion competes for the same row lock and waits. In the test, the new statement reaches its statement timeout and rolls back. That timeout is a definite result for the new statement, not evidence about the older transaction.',
+      'The test then releases the held command. PostgreSQL commits the older transaction, and a later re-offer finds that its fenced update matches no row. In the companion path, the proxy closes the server-side connection instead; PostgreSQL aborts the old transaction, releases the lock, and a later re-offer can complete. The held-commit test exercises both endings.',
+      { heading: 'Reconciling durable state' },
+      'After a transport failure around a write, Statloom opens a fresh session and reads the durable job state. The failed session is not asked to explain a transaction it did not confirm. The recovery decision is deliberately narrow: does this worker still own this attempt?',
+      ['If the job is terminal, requeued, missing, or owned by a later attempt, the worker stops. If the row is still running with the same owner and attempt count, it may make another fenced offer within a bounded reconciliation budget. The old transaction may still be active, so the offer can wait or time out; that does not change the recovery rule. A lease expiring by itself does not revoke ownership in Statloom. A later claim increments ', { code: 'attempt_count' }, ', and that is what fences the old worker out.'],
+      'This separates two questions that are easy to collapse during failure handling. The worker does not need to decide whether its prior COMMIT succeeded before it reconnects. It needs to establish whether it still has authority to write. If it does, the conditional update is safe to offer again; if it does not, the database has already chosen a later state. A zero-row update is therefore a normal reconciliation result, not a transient error to override.',
+      ['If PostgreSQL cannot be reached within the reconciliation budget, the worker returns ', { code: 'UNRESOLVED' }, ' and does not acknowledge Kafka. It leaves the delivery available rather than converting an unreadable durable state into a success signal.'],
+      'A missing COMMIT reply does not establish rollback, and a disconnected client may leave an active transaction behind. Recovery has to remain correct under either outcome: read the durable state, preserve ownership fencing, and acknowledge the queue only after the result is established.',
+    ],
+  },
   {
     slug: 'laggards-luddites-and-the-lost', date: '2026', title: 'Laggards, Luddites, and the Lost',
     hero: '/blog/luddites.jpg',
