@@ -1,3 +1,4 @@
+import ArrivalScroll from './components/ArrivalScroll';
 import ExperienceTabs from './components/ExperienceTabs';
 import IdleController from './components/IdleController';
 import IdleLink from './components/IdleLink';
@@ -42,6 +43,7 @@ export default function Home() {
   return (
     <>
       <IdleController />
+      <ArrivalScroll />
 
       <main className={`${styles.page} ${styles.home}`} data-behind="opening gallery">
         <header id="about" tabIndex={-1} className={styles.intro}>
