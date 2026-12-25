@@ -48,7 +48,7 @@ export const WRITING: WritingEntry[] = [
 ];
 
 /** Pieces shown before "show more". The rest stay hidden until asked for. */
-export const FEATURED_WRITING_COUNT = 2;
+export const FEATURED_WRITING_COUNT = 3;
 
 export const POSTS: Post[] = [
   {
