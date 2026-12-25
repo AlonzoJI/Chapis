@@ -9,8 +9,10 @@ function ProjectRow({ project, className, style }: { project: Project; className
     <li className={className} style={style}>
       <a className={styles.projRow} href={project.link} target="_blank" rel="noopener noreferrer">
         <span className={styles.projHead}>
-          <span className={styles.projName}>{project.name}</span>
-          <span className={styles.projArrow} aria-hidden>↗</span>
+          <span className={styles.projName}>
+            {project.name}<span className={styles.projArrow} aria-hidden>{'\u00a0'}↗</span>
+          </span>
+          <span className={styles.projYear}>{project.year}</span>
         </span>
         <span className={styles.projDesc}>{project.desc}</span>
         <span className={styles.projTags}>{project.tags.join(', ')}</span>

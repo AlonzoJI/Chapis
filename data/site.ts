@@ -4,7 +4,7 @@
 /** monogram: letter shown when there is no logo; defaults to the first letter of name. */
 export type ExperienceItem = { logo?: string; monogram?: string; name: string; year: string; role: string; location: string };
 type ProgramItem = { logo?: string; name: string; program: string; year: string; location: string };
-export type Project = { name: string; desc: string; tags: string[]; link: string };
+export type Project = { name: string; year: string; desc: string; tags: string[]; link: string };
 export type ContactLink = { label: string; value: string; action: string; href: string };
 
 export const PROFILE = {
@@ -77,17 +77,17 @@ export const PROGRAMS: ExperienceItem[] = PROGRAMS_RAW.map(p => ({
 }));
 
 export const PROJECTS: Project[] = [
-  { name: 'StackSense', desc: "Open-source cost monitoring for LLM apps. It tracks the cost, tokens and latency of every call across 39 AI providers, runs on your own database and tells you what to cut.", tags: ['Python', 'LLM observability', 'Open source'], link: 'https://stacksense.xyz/' },
-  { name: 'Stora', desc: "Ships iOS and Android apps to the App Store and Google Play straight from a GitHub repo. Agents handle compliance checks, screenshots, store listings and submission.", tags: ['AI agents', 'MCP', 'GitHub Actions'], link: 'https://www.stora.sh/' },
-  { name: 'Goatola', desc: "A personal Mac app that replaces Granola. It records calls without a bot, transcribes them on the Mac and uses the AI model you pick to turn rough notes into clean ones.", tags: ['Swift', 'SwiftUI', 'Core Audio', 'SQLite', 'MCP'], link: 'https://github.com/AlonzoJI/goatola' },
-  { name: 'EV Adoption Modeling, Station1', desc: "Modeled US and China electric vehicle adoption under four climate policy scenarios in GCAM, calibrated on 20 years of sales, fuel cost and emissions data against IEA benchmarks.", tags: ['GCAM', 'Python', 'R'], link: 'https://www.station1.org/projects' },
-  { name: 'Hue: AI Language Coach', desc: "An AI speaking coach for English learners. Hold a one-on-one conversation and get scored on fluency, on the web or in the iOS app.", tags: ['React', 'TypeScript', 'Vite', 'Supabase', 'Gemini', 'Swift'], link: 'https://hue-teal.vercel.app/' },
-  { name: 'SWF Impact Platform, JPMorgan Code for Good', desc: "Won JPMorgan Chase's Code for Good hackathon with a platform that shows donors how the Sturge-Weber Foundation spends every dollar they give.", tags: ['PostgreSQL', 'Express', 'React', 'Node.js', 'TypeScript', 'Prisma', 'Supabase', 'OpenAI'], link: 'https://github.com/cfgcolumbus26/Team-6' },
-  { name: 'QuikChek', desc: "A news and fact-checking app for Gen Z. It checks TikTok links in real time by transcribing the audio and comparing the claims across multiple sources.", tags: ['React', 'Express', 'PostgreSQL', 'Gemini', 'Whisper'], link: 'https://quik-chek.vercel.app' },
-  { name: 'SkillBridge', desc: "A command-line tool that reviews your résumé and writes a new one. It reads PDF or Word files, drafts impact bullets with GPT and outputs LaTeX.", tags: ['Node.js', 'OpenAI API', 'LaTeX'], link: 'https://github.com/AlonzoJI/SkillBridge' },
-  { name: 'NetPay', desc: "A Rails app for splitting trip costs. It tracks who came and what each person spent, then works out the fewest payments needed to settle up.", tags: ['Rails 8', 'Hotwire', 'Tailwind CSS', 'SQLite'], link: 'https://github.com/cse3901-osu-2026sp-910/hexcode_final_project' },
-  { name: 'Curriculum Visualization', desc: "An interactive map of the four-year Ohio State CSE curriculum. Hover over a course to highlight every prerequisite and every course it unlocks across all eight semesters.", tags: ['JavaScript', 'Graph traversal'], link: 'https://github.com/cse3901-osu-2026sp-910/hexcode_vis' },
-  { name: 'Java Projects, Ohio State Software 1 & 2', desc: "Coursework from Ohio State's Software 1 and 2 sequence: a parser for a small programming language, an RSS aggregator, a tag cloud generator, and maps, sets and sorting built from scratch with JUnit tests.", tags: ['Java', 'JUnit', 'Data structures'], link: 'https://github.com/AlonzoJI/JavaProject' },
+  { name: 'StackSense', year: '2026', desc: "An open-source Python SDK that tracks the cost, tokens and latency of every LLM call.", tags: ['Python', 'SQLAlchemy', 'PostgreSQL', 'Flask'], link: 'https://stacksense.xyz/' },
+  { name: 'Stora', year: '2026', desc: "Ships iOS and Android apps to the App Store and Google Play straight from a GitHub repo.", tags: ['AI agents', 'MCP', 'GitHub Actions'], link: 'https://www.stora.sh/' },
+  { name: 'Goatola', year: '2026', desc: "A Mac app that records and transcribes calls without a bot, then cleans up your notes with AI.", tags: ['Swift', 'SwiftUI', 'Core Audio', 'SQLite'], link: 'https://github.com/AlonzoJI/goatola' },
+  { name: 'EV Adoption Modeling, Station1', year: '2025', desc: "Modeled US and China electric vehicle adoption under four climate policy scenarios.", tags: ['GCAM', 'Python', 'R'], link: 'https://www.station1.org/projects' },
+  { name: 'Hue: AI Language Coach', year: '2025', desc: "An AI speaking coach that scores English learners on fluency, on the web and iOS.", tags: ['React', 'TypeScript', 'Supabase', 'Gemini'], link: 'https://hue-teal.vercel.app/' },
+  { name: 'SWF Impact Platform, JPMorgan Code for Good', year: '2025', desc: "Won Code for Good with a platform that shows donors where their money goes.", tags: ['PostgreSQL', 'Express', 'React', 'Node.js'], link: 'https://github.com/cfgcolumbus26/Team-6' },
+  { name: 'QuikChek', year: '2025', desc: "Fact-checks TikTok videos by transcribing the audio and checking each claim.", tags: ['React', 'Express', 'Gemini', 'Whisper'], link: 'https://quik-chek.vercel.app' },
+  { name: 'NetPay', year: '2025', desc: "Splits trip costs and works out the fewest payments needed to settle up.", tags: ['Rails 8', 'Hotwire', 'Tailwind CSS'], link: 'https://github.com/cse3901-osu-2026sp-910/hexcode_final_project' },
+  { name: 'SkillBridge', year: '2025', desc: "A command-line tool that rewrites your résumé with GPT and outputs LaTeX.", tags: ['Node.js', 'OpenAI API', 'LaTeX'], link: 'https://github.com/AlonzoJI/SkillBridge' },
+  { name: 'Curriculum Visualization', year: '2025', desc: "An interactive map of the Ohio State CSE curriculum and its prerequisites.", tags: ['JavaScript', 'HTML', 'CSS'], link: 'https://github.com/cse3901-osu-2026sp-910/hexcode_vis' },
+  { name: 'Java Projects, Ohio State Software 1 & 2', year: '2024', desc: "A language parser, an RSS aggregator and data structures built from scratch.", tags: ['Java', 'JUnit'], link: 'https://github.com/AlonzoJI/JavaProject' },
 ];
 
 /** Projects shown before "show more". The rest stay hidden until asked for. */
