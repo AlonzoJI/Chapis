@@ -235,4 +235,20 @@ export const PAINTINGS: Painting[] = [
     focalY: 0.36,
     zoom: 2.4,
   },
+  {
+    // Cropped from a screenshot of the Excel sheet, so it is low resolution.
+    id: "banksy-sweep-it-under-the-carpet-excel",
+    title: "Sweep It Under the Carpet",
+    artist: "Banksy",
+    year: "2006",
+    museum: "Chalk Farm, London",
+    alt: "A maid in a black uniform and white apron peels back the white wall like a rug to sweep dirt under it, showing the brick beneath, drawn in coarse spreadsheet-cell pixels.",
+    image: "/art/banksy-sweep-it-under-the-carpet-excel.jpg",
+    width: 896,
+    height: 446,
+    focalX: 0.47,
+    focalY: 0.45,
+    zoom: 1,
+    credit: "Recreated cell by cell in Microsoft Excel",
+  },
 ];
