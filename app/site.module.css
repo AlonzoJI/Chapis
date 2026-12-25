@@ -4,6 +4,12 @@
   padding: 96px 24px 40px;
 }
 
+/* Focused only by SectionLink after a jump, so no outline is needed. */
+.intro:focus,
+.section:focus {
+  outline: none;
+}
+
 /* ── Intro ── */
 .intro {
   margin-bottom: 80px;

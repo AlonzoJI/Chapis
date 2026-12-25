@@ -2,6 +2,7 @@ import ExperienceTabs from './components/ExperienceTabs';
 import IdleController from './components/IdleController';
 import IdleLink from './components/IdleLink';
 import ProjectList from './components/ProjectList';
+import SectionLink from './components/SectionLink';
 import VisitorMap from './components/VisitorMap';
 import WritingList, { type WritingItem } from './components/WritingList';
 import styles from './site.module.css';
@@ -22,7 +23,7 @@ import {
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className={styles.section} aria-labelledby={`${id}-title`}>
+    <section id={id} tabIndex={-1} className={styles.section} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`} className={styles.sectionTitle}>{title}</h2>
       {children}
     </section>
@@ -43,7 +44,7 @@ export default function Home() {
       <IdleController />
 
       <main className={`${styles.page} ${styles.home}`} data-behind="opening gallery">
-        <header id="about" className={styles.intro}>
+        <header id="about" tabIndex={-1} className={styles.intro}>
           <div className={styles.introHead}>
             <h1 className={styles.name}>{PROFILE.name}</h1>
             <span className={styles.location}>{PROFILE.location}</span>
@@ -54,9 +55,9 @@ export default function Home() {
           <a className={styles.cta} href={PROFILE.cta.href} target="_blank" rel="noopener noreferrer">
             {PROFILE.cta.label} <span aria-hidden>→</span>
           </a>
-          <a className={styles.scrollCue} href="#experience">
+          <SectionLink className={styles.scrollCue} section="experience">
             learn more about me :) <span aria-hidden>↓</span>
-          </a>
+          </SectionLink>
         </header>
 
         <Section id="experience" title="Experience">
@@ -98,8 +99,8 @@ export default function Home() {
 
         <footer className={styles.footer}>
           <nav className={styles.footerLinks} aria-label="Footer">
-            <a className={styles.footerLink} href="#about">About</a>
-            <a className={styles.footerLink} href="#contact">Contact</a>
+            <SectionLink className={styles.footerLink} section="about">About</SectionLink>
+            <SectionLink className={styles.footerLink} section="contact">Contact</SectionLink>
             <IdleLink className={styles.footerLink} />
           </nav>
           <span>{CLOSING_LINE}</span>
